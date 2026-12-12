@@ -1,261 +1,354 @@
 class Robot {
   String name = 'Робот';
   int batteryLevel = 100;
+
+  void introduce() {
+    print('Привет, я робот $name, заряд батареи: $batteryLevel%.');
+  }
 }
 
-class Smartphone {
-  String brand = '';
-  String model = '';
-  int memoryGb = 128;
-  bool isOn = false;
+class Counter {
+  int _value = 0;
+
+  void increment() {
+    _value++;
+  }
+
+  void reset() {
+    _value = 0;
+  }
+
+  void show() {
+    print('Счётчик: $_value');
+  }
 }
 
-class Book {
-  String title = '';
-  String author = '';
-  int year = 2000;
-  bool isAviable = true;
-}
+class CoffeeMachine {
+  int waterMl = 500;
+  int beansG = 100;
+  int cupsMade = 0;
 
-class GameCharacter {
-  String name = '';
-  int health = 100;
-  int level = 1;
-}
+  void addWater(int ml) {
+    if (ml > 0) {
+      waterMl += ml;
+    }
+  }
 
-class Computer {
-  String model = '';
-  int ramGb = 8;
-  bool isOn = false;
-}
+  void addBeans(int grams) {
+    if (grams > 0) {
+      beansG += grams;
+    }
+  }
 
-class Client {
-  String fullName = '';
-  String phone = '';
+  bool makeEspresso() {
+    if (waterMl < 40 || beansG < 8) {
+      return false;
+    }
+    waterMl -= 40;
+    beansG -= 8;
+    cupsMade++;
+    return true;
+  }
 }
 
 class BankAccount {
   String number = '';
   double balance = 0.0;
-  String currency = '';
-  String ownerName = '';
+
+  bool deposit(double amount) {
+    if (amount <= 0) {
+      return false;
+    }
+    balance += amount;
+    return true;
+  }
+
+  bool withdraw(double amount) {
+    if (amount <= 0 || amount > balance) {
+      return false;
+    }
+    balance -= amount;
+    return true;
+  }
 }
 
-void runTask21() {
-  Robot robot = Robot();
-  robot.name = 'R2';
-  robot.batteryLevel = 100;
-  robot.batteryLevel -= 15;
+class GameCharacter {
+  String name = 'Герой';
+  int health = 100;
+  int maxHealth = 100;
 
-  print('Робот ${robot.name}: заряд ${robot.batteryLevel}%.');
-}
+  bool isAlive() {
+    return health > 0;
+  }
 
-void runTask22() {
-  Smartphone phone1 = Smartphone();
-  phone1.brand = 'Samsung';
-  phone1.model = 'Xiomi 16B';
-  phone1.memoryGb = 256;
-  phone1.isOn = false;
-
-  Smartphone phone2 = Smartphone();
-  phone2.brand = 'Apple';
-  phone2.model = 'Apple 18 Pro Max v malinovom qvete';
-  phone2.memoryGb = 128;
-  phone2.isOn = false;
-
-  phone1.isOn = true;
-
-  print('Телефон 1: ${phone1.brand} ${phone1.model}, ${phone1.memoryGb} ГБ, включен: ${phone1.isOn}');
-  print('Телефон 2: ${phone2.brand} ${phone2.model}, ${phone2.memoryGb} ГБ, включен: ${phone2.isOn}');
-}
-
-void runTask24() {
-  Book b1 = Book();
-  b1.title = 'Грозовой перевал';
-  b1.author = 'Эмили Бронте';
-  b1.year = 2005;
-  b1.isAviable = true;
-
-  Book b2 = Book();
-  b2.title = 'Чупча';
-  b2.author = 'Лев Толстой';
-  b2.year = 1877;
-  b2.isAviable = false;
-
-  Book b3 = Book();
-  b3.title = 'Черный кофе';
-  b3.author = 'Агата Кристи';
-  b3.year = 1995;
-  b3.isAviable = true;
-
-  Book b4 = Book();
-  b4.title = 'Смерть на поле для гольфа';
-  b4.author = 'Агата Кристи';
-  b4.year = 1967;
-  b4.isAviable = false;
-
-  Book b5 = Book();
-  b5.title = 'Сумерки';
-  b5.author = 'Стефани Майерс';
-  b5.year = 2005;
-  b5.isAviable = true;
-
-  List<Book> catalog = [b1, b2, b3, b4, b5];
-  int availableCount = 0;
-
-  for (Book book in catalog) {
-    if (book.isAviable) {
-      print('${book.title} - ${book.author} (${book.year})');
-      availableCount++;
+  void takeDamage(int damage) {
+    if (damage <= 0) {
+      return;
+    }
+    health -= damage;
+    if (health < 0) {
+      health = 0;
     }
   }
 
-  print('Количество доступных книг: $availableCount');
+  void heal(int amount) {
+    if (!isAlive() || amount <= 0) {
+      return;
+    }
+    health += amount;
+    if (health > maxHealth) {
+      health = maxHealth;
+    }
+  }
 }
 
-void runTask25() {
-  GameCharacter c1 = GameCharacter();
-  c1.name = 'Альбедо';
-  c1.health = 6767;
-  c1.level = 9;
+class SmartLamp {
+  bool isOn = false;
+  int brightness = 0;
+  String color = 'белый';
 
-  GameCharacter c2 = GameCharacter();
-  c2.name = 'БлокБастер';
-  c2.health = 666;
-  c2.level = 2;
+  void turnOn() {
+    isOn = true;
+  }
 
-  GameCharacter c3 = GameCharacter();
-  c3.name = 'Матвей Будяк';
-  c3.health = 5200;
-  c3.level = 20;
+  void turnOff() {
+    isOn = false;
+  }
 
-  List<GameCharacter> party = [c1, c2, c3];
-
-  GameCharacter strongest = party[0];
-
-  for (GameCharacter character in party) {
-    if (character.level > strongest.level) {
-      strongest = character;
+  void setBrightness(int brightness) {
+    if (!isOn) {
+      return;
+    }
+    if (brightness < 0) {
+      this.brightness = 0;
+    } else if (brightness > 100) {
+      this.brightness = 100;
+    } else {
+      this.brightness = brightness;
     }
   }
 
-  print('Самый опытный и крутой перс: ${strongest.name} (уровень ${strongest.level})');
-}
+  void setColor(String color) {
+    this.color = color;
+  }
 
-void runTask26() {
-  Computer a = Computer();
-  a.model = 'ASUS Macdonalds';
-  a.ramGb = 16;
-
-  Computer b = Computer();
-  b.ramGb = 32;
-
-  print('a.ramGb = ${a.ramGb}, b.ramGb = ${b.ramGb}');
-
-  Computer c = Computer();
-  c.model = 'Hipper pooper';
-  c.ramGb = b.ramGb;
-
-  
-
-  print('a.ramGb = ${a.ramGb}, c.ramGb = ${c.ramGb}');
-
-}
-
-void runTask27() {
-  Client client1 = Client();
-  client1.fullName = 'Смирнов';
-  client1.phone = '+7 701 111 22 33';
-
-  Client client2 = Client();
-  client2.fullName = 'Ким';
-  client2.phone = '+7 702 444 55 66';
-
-  BankAccount acc1 = BankAccount();
-  acc1.number = '1001';
-  acc1.balance = 5400.50;
-  acc1.currency = 'RUB';
-  acc1.ownerName = client1.fullName;
-
-  BankAccount acc2 = BankAccount();
-  acc2.number = '1002';
-  acc2.balance = 120.00;
-  acc2.currency = 'USD';
-  acc2.ownerName = client2.fullName;
-
-  BankAccount acc3 = BankAccount();
-  acc3.number = '1003';
-  acc3.balance = 0.0;
-  acc3.currency = 'KZT';
-  acc3.ownerName = client1.fullName;
-
-  List<BankAccount> accounts = [acc1, acc2, acc3];
-
-  for (BankAccount acc in accounts) {
-    print('${acc.ownerName} — ${acc.number} — ${acc.balance} ${acc.currency}');
+  String describe() {
+    String state = isOn ? 'включена' : 'выключена';
+    return '$state, яркость $brightness, цвет «$color»';
   }
 }
 
-void runTask28() {
-  Computer pc1 = Computer();
-  pc1.model = 'Dell OptiPlex';
-  pc1.ramGb = 16;
-  pc1.isOn = true;
+class Student {
+  String name = '';
+  List<int> grades = [];
 
-  Computer pc2 = Computer();
-  pc2.model = 'HP ProDesk';
-  pc2.ramGb = 8;
-  pc2.isOn = false;
-
-  Computer pc3 = Computer();
-  pc3.model = 'Apple Mac mini';
-  pc3.ramGb = 32;
-  pc3.isOn = true;
-
-  List<Computer> computers = [pc1, pc2, pc3];
-
-  Smartphone phone1 = Smartphone();
-  phone1.brand = 'Google';
-  phone1.memoryGb = 128;
-  phone1.isOn = true;
-
-  Smartphone phone2 = Smartphone();
-  phone2.brand = 'Xiaomi';
-  phone2.memoryGb = 256;
-  phone2.isOn = false;
-
-  Smartphone phone3 = Smartphone();
-  phone3.brand = 'Samsung';
-  phone3.memoryGb = 512;
-  phone3.isOn = true;
-
-  List<Smartphone> phones = [phone1, phone2, phone3];
-
-  int totalMemoryGb = 0;
-
-  print('Отчёт по компьютерам:');
-
-  for (Computer pc in computers) {
-    print('  ${pc.model}: ${pc.ramGb} ГБ, включён: ${pc.isOn}');
-    totalMemoryGb += pc.ramGb;
+  void addGrade(int grade) {
+    grades.add(grade);
   }
 
-  print('Отчёт по смартфонам:');
-
-  for (Smartphone phone in phones) {
-    print('  ${phone.brand}: ${phone.memoryGb} ГБ, включён: ${phone.isOn}');
-    totalMemoryGb += phone.memoryGb;
+  double averageGrade() {
+    if (grades.isEmpty) {
+      return 0.0;
+    }
+    int sum = 0;
+    for (int g in grades) {
+      sum += g;
+    }
+    return sum / grades.length;
   }
 
-  print('Общий объём памяти всей техники: $totalMemoryGb ГБ');
+  int? bestGrade() {
+    if (grades.isEmpty) {
+      return null;
+    }
+    int best = grades[0];
+    for (int g in grades) {
+      if (g > best) {
+        best = g;
+      }
+    }
+    return best;
+  }
+
+  bool hasDebt() {
+    for (int g in grades) {
+      if (g < 3) {
+        return true;
+      }
+    }
+    return false;
+  }
+}
+
+class TemperatureSensor {
+  List<double> _measurements = [
+    21.0,
+    19.5,
+    18.0,
+    20.5,
+    22.0,
+    23.5,
+    24.0,
+    21.5,
+    19.0,
+    23.2,
+  ];
+  int _index = 0;
+  double lastMeasurement = 0.0;
+
+  double? nextMeasurement() {
+    if (_index >= _measurements.length) {
+      return null;
+    }
+    lastMeasurement = _measurements[_index];
+    _index++;
+    return lastMeasurement;
+  }
+}
+
+class Heater {
+  bool isOn = false;
+
+  void update(double temperature) {
+    if (temperature < 20.0) {
+      isOn = true;
+    } else if (temperature > 23.0) {
+      isOn = false;
+    }
+  }
+}
+
+void runTask31() {
+  Robot r1 = Robot()
+    ..name = 'Атлас'
+    ..batteryLevel = 90;
+  Robot r2 = Robot()
+    ..name = 'Валли'
+    ..batteryLevel = 42;
+  r1.introduce();
+  r2.introduce();
+}
+
+void runTask32() {
+  Counter counter = Counter();
+  counter.increment();
+  counter.increment();
+  counter.increment();
+  counter.show();
+  counter.reset();
+  counter.show();
+}
+
+void runTask33() {
+  CoffeeMachine machine = CoffeeMachine()
+    ..waterMl = 80
+    ..beansG = 16;
+    if (machine.makeEspresso()) {
+    print('Эспресссссо 1 готов. Чашек: ${machine.cupsMade}, вода: ${machine.waterMl}, зёрна: ${machine.beansG}');
+  } else {
+    print('Не хватило ресурсов для эспрессо 1');
+  }
+
+  if (machine.makeEspresso()) {
+    print('Эспрессо 2 готов. Чашек: ${machine.cupsMade}, вода: ${machine.waterMl}, зёрна: ${machine.beansG}');
+  } else {
+    print('Не хватило ресурсов для эспрессо 2');
+  }
+
+  if (machine.makeEspresso()) {
+    print('Эспрессо 3 готов.');
+  } else {
+    print('Не хватило ресурсов для эспрессо 3. Состояние не изменилось: вода ${machine.waterMl}, зёрна ${machine.beansG}');
+  }
+}
+
+void runTask34() {
+  BankAccount account = BankAccount()
+    ..number = 'ACC-67'
+    ..balance = 1000.0;
+
+  print('Пополнение 500: ${account.deposit(500)}, баланс: ${account.balance}');
+  print('Пополнение 0: ${account.deposit(0)}, баланс: ${account.balance}');
+  print('Снятие 300: ${account.withdraw(300)}, баланс: ${account.balance}');
+  print('Снятие 0: ${account.withdraw(0)}, баланс: ${account.balance}');
+  print('Снятие 5000 (больше остатка): ${account.withdraw(5000)}, баланс: ${account.balance}');
+}
+
+void runTask35() {
+  GameCharacter hero = GameCharacter()
+    ..name = 'Кай'
+    ..health = 100
+    ..maxHealth = 100;
+
+  print('Старт (ожид. 100): ${hero.health}, жив: ${hero.isAlive()}');
+  hero.takeDamage(40);
+  print('Урон 40 (ожид. 60): ${hero.health}, жив: ${hero.isAlive()}');
+  hero.heal(25);
+  print('Лечение 25 (ожид. 85): ${hero.health}, жив: ${hero.isAlive()}');
+  hero.heal(50);
+  print('Лечение 50 сверх max (ожид. 100): ${hero.health}, жив: ${hero.isAlive()}');
+  hero.takeDamage(150);
+  print('Урон 150 (ожид. 0): ${hero.health}, жив: ${hero.isAlive()}');
+  hero.heal(30);
+  print('Лечение мёртвого 30 (ожид. 0): ${hero.health}, жив: ${hero.isAlive()}');
+}
+
+void runTask36() {
+  SmartLamp lamp = SmartLamp();
+  print('Начало: ${lamp.describe()}');
+
+  lamp.turnOn();
+  print('включить -> ${lamp.describe()}');
+
+  lamp.setBrightness(70);
+  print('установить яркость 70 -> ${lamp.describe()}');
+
+  lamp.setColor('жёлтый');
+  print('сменить цвет на «жёлтый» -> ${lamp.describe()}');
+
+  lamp.turnOff();
+  print('выключить -> ${lamp.describe()}');
+
+  lamp.setBrightness(40);
+  print('установить яркость 40 -> ${lamp.describe()}');
+
+  lamp.turnOn();
+  print('включить -> ${lamp.describe()}');
+}
+
+void runTask37() {
+  Student emptyStudent = Student()..name = 'Ламуся';
+  print('${emptyStudent.name} (без оценок): среднее = ${emptyStudent.averageGrade()}, лучший = ${emptyStudent.bestGrade()}, долг = ${emptyStudent.hasDebt()}');
+
+  Student student = Student()..name = 'Герцог';
+  student.addGrade(4);
+  student.addGrade(5);
+  student.addGrade(2);
+  student.addGrade(5);
+  print('${student.name}: среднее = ${student.averageGrade()}, лучший = ${student.bestGrade()}, долг = ${student.hasDebt()}');
+}
+
+void runTask38() {
+  TemperatureSensor sensor = TemperatureSensor();
+  Heater heater = Heater();
+
+  for (int i = 1; i <= 10; i++) {
+    double? temp = sensor.nextMeasurement();
+    if (temp != null) {
+      heater.update(temp);
+      String heaterStatus = heater.isOn ? 'включён' : 'выключен';
+      print('Измерение $i: $temp °C -> обогреватель: $heaterStatus');
+    }
+  }
 }
 
 void main() {
-  runTask21();
-  runTask22();
-  runTask24();
-  runTask25();
-  runTask26();
-  runTask27();
-  runTask28();
+  runTask31();
+  runTask32();
+  runTask33();
+  runTask34();
+  runTask35();
+  runTask36();
+  runTask37();
+  runTask38();
 }
